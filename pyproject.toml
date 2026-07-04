@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docker-compose-doctor"
+version = "1.0.0"
+description = "Static security, reliability & production-readiness auditor for docker-compose.yml files"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+authors = [{ name = "Indra Setya Ari Irawan", email = "irwanblora286@gmail.com" }]
+keywords = ["docker", "docker-compose", "security", "linter", "devops", "audit", "ci"]
+
+[project.scripts]
+docker-compose-doctor = "docker_compose_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["docker_compose_doctor*"]
