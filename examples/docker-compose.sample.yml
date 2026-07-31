@@ -1,0 +1,26 @@
+services:
+  api:
+    image: node:latest
+    privileged: true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      APP_ENV: production
+      JWT_SECRET: super-secret-hardcoded-value
+      API_KEY: "${API_KEY}"
+    ports:
+      - "3000:3000"
+
+  db:
+    image: postgres:16.4-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
